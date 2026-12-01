@@ -1,9 +1,9 @@
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { NavigationContainer } from "@react-navigation/native";
 import ProfileScreen from "../screens/ProfileScreen";
+import AboutScreen from "../screens/AboutScreen";
 import TodosNavigator from "./TodosNavigator";
 import Ionicons from "@react-native-vector-icons/ionicons";
-
 const Tab = createMaterialTopTabNavigator();
 
 function MainNavigator() {
@@ -34,6 +34,16 @@ function MainNavigator() {
             tabBarLabel: "Mon profil",
             tabBarIcon: ({ color }) => (
               <Ionicons color={color} name="person" size={24} />
+            ),
+          }}
+        />
+        <Tab.Screen
+          name="About"
+          component={AboutScreen}
+          options={{
+            tabBarLabel: "À propos",
+            tabBarIcon: ({ color }) => (
+              <Ionicons color={color} name="information-circle" size={24} />
             ),
           }}
         />

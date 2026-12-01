@@ -2,12 +2,15 @@ import { StatusBar } from 'expo-status-bar';
 import {  StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import MainNavigator from './navigators/MainNavigator';
+import LoaderProvider from './contexts/LoaderProvider';
 
 export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container} edges={["bottom", "top"]}>
-        <MainNavigator />
+        <LoaderProvider>
+          <MainNavigator />
+        </LoaderProvider>
         <StatusBar style="auto" />
       </SafeAreaView>
     </SafeAreaProvider>
