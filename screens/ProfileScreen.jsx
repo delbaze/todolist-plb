@@ -14,7 +14,7 @@ function ProfileScreen() {
   };
   return (
     <View style={styles.main}>
-      <Avatar />
+      <Avatar rounded containerStyle={{backgroundColor: "gray"}} size={150} />
       <View style={{ width: 430, padding: 20 }}>
         <ListItem bottomDivider>
           <Ionicons name="settings" size={24} />
