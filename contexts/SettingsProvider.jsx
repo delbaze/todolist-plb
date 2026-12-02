@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import storage from "../lib/storage";
 
-const defaultSettings = { showTodoDone: true };
+const defaultSettings = { showTodoDone: true, imageFile: "" };
 
 const ContextSettings = createContext({
   preferences: defaultSettings,

@@ -1,6 +1,5 @@
 import { View, Text, StyleSheet } from "react-native";
 
-
 function AboutScreen() {
   return (
     <View style={styles.main}>

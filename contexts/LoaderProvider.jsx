@@ -12,7 +12,7 @@ export const useLoader = () => {
 };
 
 function LoaderProvider({ children }) {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   return (
     <ContextLoader value={{ loading, setLoading }}>

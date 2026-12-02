@@ -1,7 +1,7 @@
 import { ListItem } from "@rneui/themed";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
-function Item({ todo, onToggle, onEdit }) {
+function Item({ todo, onToggle, onEdit, onDelete }) {
   const isDone = todo.status === "done";
   return (
     <ListItem bottomDivider>
@@ -25,7 +25,7 @@ function Item({ todo, onToggle, onEdit }) {
       </ListItem.Content>
       <ListItem.Content right style={{ flexDirection: "row", gap: 20 }}>
         <Ionicons name="pencil" size={24} color="gray" onPress={onEdit} />
-        <Ionicons name="trash" size={24} color="red" />
+        <Ionicons name="trash" size={24} color="red" onPress={onDelete}/>
       </ListItem.Content>
     </ListItem>
   );

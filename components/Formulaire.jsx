@@ -8,12 +8,11 @@ function Formulaire({
   onCancel,
   initialData = "", // pour la création, pas besoin de l'envoyer, ce sera vide par défaut, pour l'édition ce sera "obligatoire"
 }) {
-    console.log(initialData);
   const [state, setState] = useState(initialData);
 
-//   useEffect(() => {
-//     setState(initialData)
-//   },[initialData])
+  //   useEffect(() => {
+  //     setState(initialData)
+  //   },[initialData])
   const handleChangeText = (valeur) => {
     setState(valeur);
     onValueChange();

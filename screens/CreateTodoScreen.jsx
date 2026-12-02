@@ -1,36 +1,29 @@
-import { View, Text, StyleSheet } from "react-native";
-import { Input, Button } from "@rneui/themed";
-import { useState } from "react";
-import storage from "../lib/storage";
+import { useEffect } from "react";
 import Formulaire from "../components/Formulaire";
+import { useTodosStore } from "../store/todoStore";
 
 function CreateTodoScreen({ navigation }) {
-  const [error, setError] = useState("");
+  const addTodo = useTodosStore((state) => state.addTodo);
+  const error = useTodosStore((state) => state.error);
+  const clearError = useTodosStore((state) => state.clearError);
 
-  const handleAddTodo = async (state) => {
-    const oldList = (await storage.load({ key: "todoslist" })) || [];
-    const newValue = state.trim().toLowerCase();
+  useEffect(() => {
+    clearError();
+  }, []);
 
-    const alreadyExists = oldList.some(
-      (todo) => todo.value.trim().toLowerCase() === newValue,
-    );
-    if (alreadyExists) {
-      setError("Cette tâche existe déjà");
-      return;
+  const handleAddTodo = (value) => {
+    if (addTodo(value)) {
+      navigation.goBack();
     }
-    await storage.save({
-      key: "todoslist",
-      data: [...oldList, { status: "undone", value: state }],
-    });
-    navigation.goBack();
   };
+
   return (
     <Formulaire
+      submitLabel="Ajouter la tâche"
       errorMessage={error}
-      onValueChange={() => setError("")}
+      onValueChange={clearError}
       onSubmit={handleAddTodo}
       onCancel={() => navigation.goBack()}
-      // initialData=""
     />
   );
 }
