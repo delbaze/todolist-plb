@@ -7,12 +7,14 @@ import Ionicons from "@react-native-vector-icons/ionicons";
 import storage from "../lib/storage";
 import Item from "../components/Item";
 import { useLoader } from "../contexts/LoaderProvider";
+import { useSettings } from "../contexts/SettingsProvider";
 // const TodosListScreen = ({navigation}) => {
 function TodosListScreen({ navigation }) {
   // const navigation = useNavigation();
   const [todos, setTodos] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
   const { setLoading } = useLoader();
+  const { preferences } = useSettings();
 
   const clearAll = async () => {
     await storage.remove({ key: "todoslist" });
@@ -93,13 +95,15 @@ function TodosListScreen({ navigation }) {
         style={{ flex: 1 }}
         data={todos}
         keyExtractor={(todo) => todo.value}
-        renderItem={({ item, index }) => (
-          <Item
-            todo={item}
-            onToggle={() => toggleTodo(index)}
-            onEdit={() => navigation.navigate("EditTodo", { index })}
-          />
-        )}
+        renderItem={({ item, index }) =>
+          !preferences.showTodoDone && item.status === "done" ? null : (
+            <Item
+              todo={item}
+              onToggle={() => toggleTodo(index)}
+              onEdit={() => navigation.navigate("EditTodo", { index })}
+            />
+          )
+        }
         // renderItem={({ item, index }) => <Item todo={item} onToggle={toggleTodo}/>}
         ListEmptyComponent={
           <Text>Vous n'avez pas de todos, créez en une maintenant!</Text>

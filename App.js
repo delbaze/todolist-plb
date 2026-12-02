@@ -3,14 +3,17 @@ import {  StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import MainNavigator from './navigators/MainNavigator';
 import LoaderProvider from './contexts/LoaderProvider';
+import SettingsProvider from './contexts/SettingsProvider';
 
 export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container} edges={["bottom", "top"]}>
-        <LoaderProvider>
-          <MainNavigator />
-        </LoaderProvider>
+        <SettingsProvider>
+          <LoaderProvider>
+            <MainNavigator />
+          </LoaderProvider>
+        </SettingsProvider>
         <StatusBar style="auto" />
       </SafeAreaView>
     </SafeAreaProvider>
