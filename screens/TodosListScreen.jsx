@@ -8,7 +8,13 @@ import storage from "../lib/storage";
 import Item from "../components/Item";
 import { useLoader } from "../contexts/LoaderProvider";
 import { useSettings } from "../contexts/SettingsProvider";
+<<<<<<< Updated upstream
 // const TodosListScreen = ({navigation}) => {
+=======
+import { useTodosStore } from "../store/todoStore";
+import Loading from "../components/Loading";
+
+>>>>>>> Stashed changes
 function TodosListScreen({ navigation }) {
   // const navigation = useNavigation();
   const [todos, setTodos] = useState([]);
@@ -49,6 +55,7 @@ function TodosListScreen({ navigation }) {
     await storage.save({ key: "todoslist", data: newTodos });
   };
 
+<<<<<<< Updated upstream
   const getTodos = async () => {
     // je veux declencher le loader
     setLoading(true);
@@ -57,6 +64,11 @@ function TodosListScreen({ navigation }) {
     setLoading(false);
     // je veux arreter le loader
   };
+=======
+  // if (loadingTodos) {
+  //   return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+  // }
+>>>>>>> Stashed changes
 
   const handleRefresh = async () => {
     setRefreshing(true);
@@ -82,6 +94,7 @@ function TodosListScreen({ navigation }) {
   //   return unsubscribe;
   // }, []);
   return (
+<<<<<<< Updated upstream
     <View style={{ flex: 1 }}>
       {/* <ScrollView> */}
       <Button
@@ -125,6 +138,43 @@ function TodosListScreen({ navigation }) {
       ))} */}
       {/* </ScrollView> */}
     </View>
+=======
+    <Loading loading={loadingTodos}>
+      <View style={{ flex: 1 }}>
+        <Button
+          title="Supprimer tout"
+          type="clear"
+          titleStyle={{ color: "red" }}
+          disabled={!todos.length}
+          onPress={confirmClearAll}
+        />
+        <FlatList
+          style={{ flex: 1 }}
+          data={todos}
+          keyExtractor={(todo) => todo.value}
+          renderItem={({ item, index }) =>
+            !preferences.showTodoDone && item.status === "done" ? null : (
+              <Item
+                todo={item}
+                onToggle={() => toggleTodo(index)}
+                onEdit={() => navigation.navigate("EditTodo", { index })}
+                onDelete={() => confirmDelete(index)}
+              />
+            )
+          }
+          ListEmptyComponent={
+            <Text>Vous n'avez pas de todos, créez en une maintenant!</Text>
+          }
+        />
+        <FAB
+          color="blue"
+          placement="right"
+          icon={() => <Ionicons name="add" color="white" size={24} />}
+          onPress={() => navigation.navigate("CreateTodo")}
+        />
+      </View>
+    </Loading>
+>>>>>>> Stashed changes
   );
 }
 

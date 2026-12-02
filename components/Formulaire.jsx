@@ -10,10 +10,16 @@ function Formulaire({
 }) {
     console.log(initialData);
   const [state, setState] = useState(initialData);
+<<<<<<< Updated upstream
 
 //   useEffect(() => {
 //     setState(initialData)
 //   },[initialData])
+=======
+  //   useEffect(() => {
+  //     setState(initialData)
+  //   },[initialData])
+>>>>>>> Stashed changes
   const handleChangeText = (valeur) => {
     setState(valeur);
     onValueChange();

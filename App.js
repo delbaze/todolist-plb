@@ -4,16 +4,34 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import MainNavigator from './navigators/MainNavigator';
 import LoaderProvider from './contexts/LoaderProvider';
 import SettingsProvider from './contexts/SettingsProvider';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import LoginScreen from './screens/LoginScreen';
+import { useState } from 'react';
+import { useAuthStore } from './store/authStore';
+
+const queryClient = new QueryClient({});
 
 export default function App() {
+
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const token = useAuthStore((state) => state.token);
+  console.log('%c⧭', 'color: #aa00ff', token);
+
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container} edges={["bottom", "top"]}>
-        <SettingsProvider>
-          <LoaderProvider>
-            <MainNavigator />
-          </LoaderProvider>
-        </SettingsProvider>
+        <QueryClientProvider client={queryClient}>
+          <SettingsProvider>
+            <LoaderProvider>
+              {token ? (
+                <MainNavigator />
+              ) : (
+                <LoginScreen />
+              )}
+              {/* <MainNavigator /> */}
+            </LoaderProvider>
+          </SettingsProvider>
+        </QueryClientProvider>
         <StatusBar style="auto" />
       </SafeAreaView>
     </SafeAreaProvider>

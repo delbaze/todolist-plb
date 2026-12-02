@@ -5,6 +5,7 @@ import storage from "../lib/storage";
 
 function EditTodoScreen({ navigation, route }) {
   const { index } = route.params;
+<<<<<<< Updated upstream
   const [error, setError] = useState("");
   const [todo, setTodo] = useState(null);
   // const {setLoading} = useLoader();
@@ -18,6 +19,20 @@ function EditTodoScreen({ navigation, route }) {
     };
     loadTodo();
   }, [index]);
+=======
+
+  const getTodo = useTodosStore((state) => state.getTodo);
+  const editTodo = useTodosStore((state) => state.editTodo);
+  const error = useTodosStore((state) => state.error);
+  const clearError = useTodosStore((state) => state.clearError);
+  const loadingTodos = useTodosStore((state) => state.loadingTodos);
+  // const setLoading = useTodosStore((state) => state.setLoading);
+
+  useEffect(() => {
+    // setLoading(true);
+    clearError();
+  }, []);
+>>>>>>> Stashed changes
 
   const handleEditTodo = async (state) => {
     const oldList = (await storage.load({ key: "todoslist" })) || [];
@@ -41,11 +56,26 @@ function EditTodoScreen({ navigation, route }) {
     navigation.goBack();
   };
 
+<<<<<<< Updated upstream
   if (!todo) {
     return <ActivityIndicator size="large" style={{ flex: 1 }} />;
   }
   return (
     <Formulaire
+=======
+  const todo = getTodo(index);
+  if (loadingTodos) {
+    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+  }
+  if (!todo) {
+    return <Text>Cette tâche n'existe plus.</Text>;
+  }
+
+  return (
+    <Formulaire
+      submitLabel="Éditer la tâche"
+      initialData={todo.value}
+>>>>>>> Stashed changes
       errorMessage={error}
       onValueChange={() => setError("")}
       onSubmit={handleEditTodo}
