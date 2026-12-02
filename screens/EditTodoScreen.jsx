@@ -5,21 +5,6 @@ import storage from "../lib/storage";
 
 function EditTodoScreen({ navigation, route }) {
   const { index } = route.params;
-<<<<<<< Updated upstream
-  const [error, setError] = useState("");
-  const [todo, setTodo] = useState(null);
-  // const {setLoading} = useLoader();
-
-  useEffect(() => {
-    const loadTodo = async () => {
-      const list = await storage.load({ key: "todoslist", defaultValue: [] });
-      // setTimeout(() => {
-      setTodo(list[index]);
-      // },3000);
-    };
-    loadTodo();
-  }, [index]);
-=======
 
   const getTodo = useTodosStore((state) => state.getTodo);
   const editTodo = useTodosStore((state) => state.editTodo);
@@ -32,7 +17,6 @@ function EditTodoScreen({ navigation, route }) {
     // setLoading(true);
     clearError();
   }, []);
->>>>>>> Stashed changes
 
   const handleEditTodo = async (state) => {
     const oldList = (await storage.load({ key: "todoslist" })) || [];
@@ -56,13 +40,6 @@ function EditTodoScreen({ navigation, route }) {
     navigation.goBack();
   };
 
-<<<<<<< Updated upstream
-  if (!todo) {
-    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
-  }
-  return (
-    <Formulaire
-=======
   const todo = getTodo(index);
   if (loadingTodos) {
     return <ActivityIndicator size="large" style={{ flex: 1 }} />;
@@ -75,12 +52,10 @@ function EditTodoScreen({ navigation, route }) {
     <Formulaire
       submitLabel="Éditer la tâche"
       initialData={todo.value}
->>>>>>> Stashed changes
       errorMessage={error}
       onValueChange={() => setError("")}
       onSubmit={handleEditTodo}
       onCancel={() => navigation.goBack()}
-      initialData={todo.value}
     />
   );
 }

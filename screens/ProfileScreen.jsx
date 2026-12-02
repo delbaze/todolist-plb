@@ -1,18 +1,10 @@
-<<<<<<< Updated upstream
-import { View, Text, StyleSheet } from "react-native";
-=======
 import { View, Text, StyleSheet, Alert, Button } from "react-native";
->>>>>>> Stashed changes
 import { useSettings } from "../contexts/SettingsProvider";
 import { Avatar, Icon, ListItem, Switch } from "@rneui/themed";
 import Ionicons from "@react-native-vector-icons/ionicons";
 // import storage from "../lib/storage";
-<<<<<<< Updated upstream
-
-=======
 import * as ImagePicker from "expo-image-picker";
 import { useAuthStore } from "../store/authStore";
->>>>>>> Stashed changes
 function ProfileScreen() {
   const { preferences, setPreferences, stockerPreferences } = useSettings();
   const logout = useAuthStore((state) => state.logout);
